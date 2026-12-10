@@ -1,0 +1,8 @@
+# Konfigurasi Gitleaks: aturan bawaan + allowlist sempit untuk nilai fixture pengujian.
+# Jangan menambah allowlist berbasis folder; daftarkan hanya nilai dummy yang terbukti bukan kredensial.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Password fixture pada tests/Feature/InstallationTest.php (bukan kredensial nyata)"
+regexes = ['''KuatSekali123''']

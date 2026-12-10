@@ -92,7 +92,7 @@ jobs:
         env: { DB_PASSWORD: root }
       - run: php artisan config:cache && php artisan route:cache && php artisan view:cache
         env: { DB_PASSWORD: root }
-      - run: php artisan crs:expire-bookings && php artisan route:list --compact > /dev/null
+      - run: php artisan crs:expire-bookings && php artisan route:list > /dev/null
         env: { DB_PASSWORD: root }
 
   security:
@@ -113,4 +113,4 @@ jobs:
         run: bash scripts/check-secrets.sh
       - name: Secret scan (Gitleaks CLI)
         run: |
-          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest detect --source=/repo --redact --no-banner -v
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest detect --source=/repo --config=/repo/.gitleaks.toml --redact --no-banner -v

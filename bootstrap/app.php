@@ -7,6 +7,7 @@ use App\Http\Middleware\InstallerLocked;
 use App\Http\Middleware\MaintenanceMode;
 use App\Http\Middleware\ModuleEnabled;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\WebCron;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+        $middleware->append(WebCron::class);
         $middleware->web(append: [EnsureInstalled::class, MaintenanceMode::class, EnsureUserIsActive::class]);
         $middleware->api(prepend: [EnsureInstalled::class]);
         $middleware->alias([

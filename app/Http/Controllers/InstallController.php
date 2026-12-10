@@ -65,11 +65,18 @@ class InstallController extends Controller
             'app_url' => ['required', 'url'],
         ]);
 
+        $dsn = "mysql:host={$data['db_host']};port={$data['db_port']}";
+        $options = [PDO::ATTR_TIMEOUT => 8, PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
         try {
-            $pdo = new PDO("mysql:host={$data['db_host']};port={$data['db_port']}", $data['db_username'], $data['db_password'] ?? '', [PDO::ATTR_TIMEOUT => 5]);
-            $pdo->exec("CREATE DATABASE IF NOT EXISTS `{$data['db_database']}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-        } catch (Throwable $e) {
-            return back()->withInput()->with('error', 'Koneksi database gagal: '.$e->getMessage());
+            // Shared hosting (mis. InfinityFree/cPanel): database dibuat dari panel, user tidak boleh CREATE DATABASE.
+            new PDO($dsn.";dbname={$data['db_database']}", $data['db_username'], $data['db_password'] ?? '', $options);
+        } catch (Throwable $first) {
+            try {
+                $pdo = new PDO($dsn, $data['db_username'], $data['db_password'] ?? '', $options);
+                $pdo->exec("CREATE DATABASE IF NOT EXISTS `{$data['db_database']}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            } catch (Throwable $e) {
+                return back()->withInput()->with('error', 'Koneksi database gagal: '.$first->getMessage().' — Bila memakai hosting, buat database terlebih dahulu dari panel hosting.');
+            }
         }
 
         EnvWriter::set([
@@ -127,7 +134,11 @@ class InstallController extends Controller
         if ($request->boolean('demo')) {
             Artisan::call('db:seed', ['--class' => DemoDataSeeder::class, '--force' => true]);
         }
-        Artisan::call('storage:link');
+        try {
+            Artisan::call('storage:link');
+        } catch (Throwable) {
+            // Hosting tanpa izin symlink: file publik tetap disajikan lewat rute /media (PublicFileController).
+        }
         Installation::lock(['by' => $data['email']]);
 
         return redirect()->route('login')->with('success', 'Instalasi selesai. Silakan masuk sebagai Super Admin.');

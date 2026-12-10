@@ -26,6 +26,7 @@ use App\Http\Controllers\InstallController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicFileController;
 use App\Http\Controllers\RefundController;
 use App\Http\Controllers\SandboxPaymentController;
 use App\Http\Controllers\TicketController;
@@ -33,6 +34,7 @@ use Illuminate\Support\Facades\Route;
 
 // ---------- Publik ----------
 Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'login'));
+Route::get('/media/{path}', PublicFileController::class)->where('path', '[A-Za-z0-9._/-]+')->name('media');
 Route::get('/branding/{file}', BrandingAssetController::class)->where('file', '[A-Za-z0-9._-]+')->name('branding.asset');
 
 Route::middleware('installer')->prefix('install')->name('install.')->group(function () {

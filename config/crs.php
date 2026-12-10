@@ -14,7 +14,10 @@ return [
     'installed_lock' => storage_path('app/installed.lock'),
     'force_installed' => (bool) env('CRS_FORCE_INSTALLED', false),
 
-    'version' => '1.0.0',
+    'version' => '1.0.1',
+
+    // Hosting tanpa cron (InfinityFree/shared): kedaluwarsakan booking dari lalu lintas web.
+    'web_cron' => (bool) env('CRS_WEB_CRON', false),
 
     'uploads' => [
         'logo_max_kb' => 1024,

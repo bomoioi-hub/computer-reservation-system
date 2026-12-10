@@ -12,7 +12,7 @@
             <div class="col-12"><label class="form-label">Deskripsi</label><textarea name="description" rows="4" class="form-control">{{ old('description', $service->description) }}</textarea></div>
             <div class="col-12"><label class="form-label">Aturan layanan (satu per baris)</label><textarea name="rules_text" rows="3" class="form-control" placeholder="Contoh: Hadir 15 menit sebelum keberangkatan">{{ old('rules_text', implode("\n", $service->rules ?? [])) }}</textarea></div>
             <div class="col-12"><label class="form-label">Gambar layanan (JPG/PNG, maks 2 MB)</label><input type="file" name="images[]" multiple accept=".jpg,.jpeg,.png" class="form-control">
-                @if ($service->exists && $service->images->count())<div class="d-flex flex-wrap gap-2 mt-2">@foreach ($service->images as $img)<div class="position-relative"><img src="{{ asset('storage/'.$img->path) }}" class="rounded border" style="height:70px"><button form="delimg{{ $img->id }}" class="btn btn-sm btn-danger position-absolute top-0 end-0 py-0 px-1">&times;</button></div>@endforeach</div>@endif
+                @if ($service->exists && $service->images->count())<div class="d-flex flex-wrap gap-2 mt-2">@foreach ($service->images as $img)<div class="position-relative"><img src="{{ route('media', $img->path) }}" class="rounded border" style="height:70px"><button form="delimg{{ $img->id }}" class="btn btn-sm btn-danger position-absolute top-0 end-0 py-0 px-1">&times;</button></div>@endforeach</div>@endif
             </div>
         </div></div></div>
         <div class="col-lg-4"><div class="card"><div class="card-body row g-3">

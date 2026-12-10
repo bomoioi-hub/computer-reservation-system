@@ -15,9 +15,9 @@ declare(strict_types=1);
 
 const SOURCE = 'https://raw.githubusercontent.com/bomoioi-hub/computer-reservation-system/deploy/dist/';
 const PARTS = [
-    'crs-deploy.zip.part0' => 'f0b90dbd1c4b17d019c904b739939a204a4c73e452e1d042135d59710a9f1155',
-    'crs-deploy.zip.part1' => '7a15bbbcbe24aeeda72ac8e11bd3fb0bd941cad031af1fd8d6be9f4bea76a1fb',
-    'crs-deploy.zip.part2' => 'fe2a1d4e181934b65d6a8debf01d72c95a7dc40ebe3167838272c8e27eb27461',
+    'crs-deploy.zip.part0' => 'dc600e14a8b3d8694e52fb16197aedd72b99da0643d5bc12eb2d27c338340a75',
+    'crs-deploy.zip.part1' => 'a999f0cb67e4615fd7b7cab2102d55c4ac17336c3cee1dcddb0dc0026916f7a6',
+    'crs-deploy.zip.part2' => '6928ede410dd1bbe10c3a13755604d840d893a35abb185ff6184865f5b761b1e',
 ];
 const BATCH = 700;
 

@@ -54,4 +54,14 @@ class InstallationTest extends TestCase
             ->assertSessionHasErrors('password');
         $this->assertFileDoesNotExist($this->lock);
     }
+
+    public function test_install_token_protects_public_wizard(): void
+    {
+        config(['crs.install_token' => 'rahasia-pemasang']);
+        $this->get('/login')->assertStatus(503);
+        $this->get('/install')->assertForbidden();
+        $this->get('/install?token=salah')->assertForbidden();
+        $this->get('/install?token=rahasia-pemasang')->assertOk();
+        $this->get('/install')->assertOk(); // token tersimpan di sesi
+    }
 }

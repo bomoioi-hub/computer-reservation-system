@@ -15,7 +15,7 @@ class EnsureInstalled
         if (! Installation::isInstalled() && ! $request->is('install', 'install/*', 'up')) {
             return $request->expectsJson()
                 ? response()->json(['error' => ['code' => 'not_installed', 'message' => 'Aplikasi belum dipasang.']], 503)
-                : redirect()->route('install.show');
+                : (config('crs.install_token') !== '' ? response('Aplikasi sedang dipasang oleh pemiliknya.', 503) : redirect()->route('install.show'));
         }
 
         return $next($request);

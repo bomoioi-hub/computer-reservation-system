@@ -13,6 +13,7 @@ return [
     */
     'installed_lock' => storage_path('app/installed.lock'),
     'force_installed' => (bool) env('CRS_FORCE_INSTALLED', false),
+    'install_token' => (string) env('CRS_INSTALL_TOKEN', ''),
 
     'version' => '1.0.1',
 
